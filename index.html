@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://img.youtube.com https://oneaction-fotos.b-cdn.net; connect-src 'self'; base-uri 'none'; form-action 'none'; media-src 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>One Action Media | Agencia de Contenido Digital</title>
   <meta name="description" content="Agencia de contenido digital y productora audiovisual en República Dominicana. Video, fotografía, drone, diseño, páginas web y estrategia digital para marcas que quieren destacar." />
@@ -720,6 +722,87 @@
     .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); transition-delay: var(--d, 0s); }
     .js .reveal.in { opacity: 1; transform: none; }
 
+
+    /* ── Servicios que se abren ── */
+    .srv { border-bottom: 1px solid var(--line); position: relative; }
+    .srv .service { border-bottom: 0; }
+    .srv-btn { font: inherit; font-variation-settings: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; text-align: left; cursor: pointer; }
+    .srv-btn::after { content: ''; position: absolute; inset: 0; }
+    .srv-btn:focus-visible { outline: none; }
+    .srv-btn:focus-visible::after { outline: 2px solid var(--magenta); outline-offset: -2px; border-radius: 4px; }
+    .srv-plus { justify-self: end; align-self: center; position: relative; width: 18px; height: 18px; color: var(--text-3); transition: transform .45s var(--ease-out), color .3s; }
+    .srv-plus::before, .srv-plus::after { content: ''; position: absolute; background: currentColor; }
+    .srv-plus::before { left: 0; right: 0; top: 8px; height: 1.5px; }
+    .srv-plus::after { top: 0; bottom: 0; left: 8px; width: 1.5px; }
+    .srv.open .srv-plus { transform: rotate(135deg); color: var(--magenta); }
+    .srv:hover .srv-plus { color: var(--magenta); }
+    .srv.open .service-num { color: var(--magenta); }
+    .srv.open .service-name { transform: translateX(8px); }
+    .js .srv-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .55s var(--ease-out), visibility .55s; }
+    .js .srv.open .srv-panel { grid-template-rows: 1fr; visibility: visible; }
+    .srv-inner { overflow: hidden; min-height: 0; }
+    .srv-body { padding: 4px 0 36px 104px; }
+    .srv-pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .srv-pics img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; background: var(--ink-2); }
+    .js .srv-pics img { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease-out), transform .7s var(--ease-out); }
+    .js .srv.open .srv-pics img { opacity: 1; transform: none; }
+    .js .srv.open .srv-pics img:nth-child(2) { transition-delay: .07s; }
+    .js .srv.open .srv-pics img:nth-child(3) { transition-delay: .14s; }
+    .srv-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .srv-actions .btn { padding: 13px 22px; }
+
+    .peek { position: fixed; left: 0; top: 0; z-index: 40; width: 250px; pointer-events: none; }
+    .peek img { width: 250px; height: 300px; object-fit: cover; border-radius: 6px; opacity: 0; transform: scale(.92); transition: opacity .25s ease, transform .4s var(--ease-out); box-shadow: 0 30px 60px -20px rgba(11, 9, 11, .9); }
+    .peek.on img { opacity: 1; transform: none; }
+
+    /* Luz que sigue al cursor */
+    #hero::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .8s; background: radial-gradient(420px circle at var(--lx, 50%) var(--ly, 40%), rgba(255, 0, 153, .2), transparent 70%); }
+    #hero.lit::before { opacity: 1; }
+
+    .nav-links a[aria-current]:not(.btn) { color: var(--text); }
+    .nav-links a[aria-current]:not(.btn)::after { transform: scaleX(1); }
+
+    /* ── Tira de fotos ── */
+    .strip-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin: clamp(56px, 7vw, 96px) 0 24px; }
+    .strip-title { font-family: var(--f-display); font-variation-settings: 'wdth' 70; font-weight: 750; font-size: clamp(32px, 4.4vw, 64px); line-height: .95; letter-spacing: -.015em; text-transform: uppercase; }
+    .strip-nav { display: flex; gap: 8px; }
+    .round { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(11, 9, 11, .4); border: 1px solid var(--line-strong); color: var(--text); cursor: pointer; transition: background-color .25s, color .25s, border-color .25s, opacity .25s, transform .16s var(--ease-out); }
+    .round svg { width: 18px; height: 18px; }
+    .round:not(:disabled):hover { background: var(--magenta); border-color: var(--magenta); color: var(--magenta-ink); }
+    .round:active { transform: scale(.94); }
+    .round:disabled { opacity: .35; cursor: default; }
+    .strip { list-style: none; display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; cursor: grab; margin-inline: calc(50% - 50vw); padding-inline: max(var(--gutter), calc(50vw - var(--max) / 2 + var(--gutter))); touch-action: pan-x pan-y; user-select: none; -webkit-user-select: none; }
+    .strip::-webkit-scrollbar { display: none; }
+    .strip.dragging { cursor: grabbing; }
+    .strip.dragging a { pointer-events: none; }
+    .strip li { flex: none; }
+    .strip a { display: block; overflow: hidden; border-radius: 6px; background: var(--ink-2); }
+    .strip img { height: clamp(260px, 32vw, 440px); width: auto; max-width: none; transition: transform .9s var(--ease-out); }
+    .strip a:hover img { transform: scale(1.04); }
+    .strip-track { height: 2px; background: var(--line); margin-top: 20px; }
+    .strip-track i { display: block; height: 100%; background: var(--magenta); transform-origin: left; transform: scaleX(.06); }
+
+    /* ── Mensaje en vivo ── */
+    .wa-preview { margin: 4px 0 20px; }
+    .wa-preview p { margin-top: 10px; padding: 14px 16px; border-radius: 14px 14px 4px 14px; background: var(--magenta-wash); border: 1px solid var(--magenta-line); font-size: 15px; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+
+    /* ── Barra rápida del celular ── */
+    .quickbar { display: none; }
+    @media (max-width: 860px) {
+      .quickbar { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 80; display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; padding: 8px; border-radius: 999px; background: rgba(18, 16, 19, .92); border: 1px solid var(--line-strong); transform: translateY(140%); visibility: hidden; transition: transform .5s var(--ease-out), visibility .5s; }
+      .quickbar.on { transform: none; visibility: visible; }
+      .quickbar .btn { padding: 13px 12px; }
+      .srv-body { padding-left: 0; }
+      .strip-nav { display: none; }
+      .strip img { height: 270px; max-width: 74vw; object-fit: cover; }
+    }
+    @media (max-width: 560px) {
+      .srv-pics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .srv-pics img:nth-child(1):nth-last-child(odd) { grid-column: span 2; }
+      .srv-actions .btn { flex: 1 1 auto; }
+      .srv.open .service-name { transform: none; }
+    }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 1024px) {
       .service { grid-template-columns: 56px minmax(0, 1fr) 32px; }
@@ -782,6 +865,7 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></symbol>
   <symbol id="i-out" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14L14 6M7 6h7v7"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.08c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.46.24.55.79 1.9.86 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
@@ -857,72 +941,191 @@
     </div>
 
     <ul class="services">
-      <li><div class="service reveal">
-        <span class="service-num mono">01</span>
-        <h3 class="service-name">Reels &amp; Fotografía Profesional</h3>
-        <p class="service-desc">Producción de videos cortos de alto impacto para Instagram, TikTok y Facebook, más sesiones fotográficas para empresas, productos y marcas personales.</p>
-      </div></li>
-      <li><div class="service reveal">
-        <span class="service-num mono">02</span>
-        <h3 class="service-name">Fotografía de Menú</h3>
-        <p class="service-desc">Fotografía especializada para restaurantes. Platos que se ven tan buenos como saben.</p>
-      </div></li>
-      <li><div class="service reveal">
-        <span class="service-num mono">03</span>
-        <h3 class="service-name">Diseño Gráfico</h3>
-        <p class="service-desc">Identidad visual, piezas para redes, artes para eventos y materiales de marca que comunican.</p>
-      </div></li>
-      <li><div class="service reveal">
-        <span class="service-num mono">04</span>
-        <h3 class="service-name">Community Manager</h3>
-        <p class="service-desc">Plan completo: gestión de redes, estrategia de contenido, producción audiovisual y fotografía mensual.</p>
-      </div></li>
-      <li><div class="service reveal">
-        <span class="service-num mono">05</span>
-        <h3 class="service-name">Producción de Eventos</h3>
-        <p class="service-desc">Alquiler de sonido profesional y decoración con globos para eventos de cualquier escala.</p>
-      </div></li>
-      <li><div class="service reveal">
-        <span class="service-num mono">06</span>
-        <h3 class="service-name">Vuelos de Drone</h3>
-        <p class="service-desc">Tomas aéreas cinematográficas para proyectos, propiedades, eventos y recorridos visuales.</p>
-      </div></li>
-      <li><div class="service reveal">
-        <span class="service-num mono">07</span>
-        <h3 class="service-name">Real Estate &amp; Airbnb</h3>
-        <p class="service-desc">Videos de recorrido para propiedades en venta, alquiler o Airbnb. Presentación visual de alto nivel.</p>
-      </div></li>
-      <li><div class="service reveal">
-        <span class="service-num mono">08</span>
-        <h3 class="service-name">Videos de Bodas</h3>
-        <p class="service-desc">Documentamos el día más especial con una narrativa cinematográfica y emotiva que dura para siempre.</p>
-      </div></li>
-      <li><a class="service reveal" href="https://onemenurd.com" target="_blank" rel="noopener">
-        <span class="service-num mono">09</span>
-        <h3 class="service-name">OneMenu — Menú Digital &amp; NFC<span class="tag">Producto Propio</span></h3>
-        <p class="service-desc">OneMenu, nuestro producto propio de menús digitales: colocación de token NFC y elaboración de menús para restaurantes. Moderno, rápido y sin papel.</p>
-        <span class="service-go"><svg><use href="#i-out"/></svg></span>
-      </a></li>
-      <li><div class="service reveal">
-        <span class="service-num mono">10</span>
-        <h3 class="service-name">Producción Audiovisual</h3>
-        <p class="service-desc">Documentales, cortometrajes y videos corporativos con una visión narrativa auténtica y cinematográfica.</p>
-      </div></li>
-      <li><div class="service reveal">
-        <span class="service-num mono">11</span>
-        <h3 class="service-name">Diseñamos Páginas Web</h3>
-        <p class="service-desc">Sitios web profesionales, modernos y optimizados para tu marca. Presencia digital que impacta desde el primer clic.</p>
-      </div></li>
-      <li><div class="service reveal">
-        <span class="service-num mono">12</span>
-        <h3 class="service-name">Sistemas con IA</h3>
-        <p class="service-desc">Automatización, chatbots y sistemas inteligentes con inteligencia artificial para optimizar la atención y operación de tu negocio.</p>
-      </div></li>
-      <li><div class="service reveal">
-        <span class="service-num mono">13</span>
-        <h3 class="service-name">Videos con IA</h3>
-        <p class="service-desc">Producción de videos generados con inteligencia artificial: anuncios, contenido de marca y piezas visuales imposibles de filmar, creadas en tiempo récord.</p>
-      </div></li>
+      <li class="srv reveal" data-peek="https://oneaction-fotos.b-cdn.net/portafolio/eventos/700/dsc03635-4.webp">
+        <div class="service">
+          <span class="service-num mono">01</span>
+          <h3 class="service-name"><button type="button" class="srv-btn" aria-expanded="false" aria-controls="srv-01">Reels &amp; Fotografía Profesional</button></h3>
+          <p class="service-desc">Producción de videos cortos de alto impacto para Instagram, TikTok y Facebook, más sesiones fotográficas para empresas, productos y marcas personales.</p>
+          <span class="srv-plus" aria-hidden="true"></span>
+        </div>
+        <div class="srv-panel" id="srv-01"><div class="srv-inner"><div class="srv-body">
+          <div class="srv-pics"><img data-src="https://oneaction-fotos.b-cdn.net/portafolio/eventos/700/dsc03635-4.webp" alt="Auto deportivo rojo con las puertas abiertas" width="420" height="280" decoding="async" /><img data-src="https://oneaction-fotos.b-cdn.net/portafolio/eventos/700/dsc05564-124.webp" alt="Modelo con blusa blanca en la Zona Colonial" width="420" height="280" decoding="async" /><img data-src="https://oneaction-fotos.b-cdn.net/portafolio/eventos/700/dsc01728-28.webp" alt="Persona con ropa de marca sentada en unas escaleras" width="420" height="280" decoding="async" /></div>
+          <div class="srv-actions">
+            <a class="btn btn-primary" href="#contacto" data-quote="Reels &amp; Video para Redes">Cotizar este servicio</a>
+            <a class="btn btn-ghost" href="portafolio.html?cat=videos">Ver videos</a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="srv reveal" data-peek="https://oneaction-fotos.b-cdn.net/portafolio/menu/700/dsc00931-editar-1.webp">
+        <div class="service">
+          <span class="service-num mono">02</span>
+          <h3 class="service-name"><button type="button" class="srv-btn" aria-expanded="false" aria-controls="srv-02">Fotografía de Menú</button></h3>
+          <p class="service-desc">Fotografía especializada para restaurantes. Platos que se ven tan buenos como saben.</p>
+          <span class="srv-plus" aria-hidden="true"></span>
+        </div>
+        <div class="srv-panel" id="srv-02"><div class="srv-inner"><div class="srv-body">
+          <div class="srv-pics"><img data-src="https://oneaction-fotos.b-cdn.net/portafolio/menu/700/dsc00931-editar-1.webp" alt="Corte de carne en sartén de hierro" width="420" height="280" decoding="async" /><img data-src="https://oneaction-fotos.b-cdn.net/portafolio/menu/700/dsc05502-53.webp" alt="Croquetas servidas con salsa" width="420" height="280" decoding="async" /><img data-src="https://oneaction-fotos.b-cdn.net/portafolio/menu/700/dsc02488-240.webp" alt="Dos cócteles con naranja deshidratada" width="420" height="280" decoding="async" /></div>
+          <div class="srv-actions">
+            <a class="btn btn-primary" href="#contacto" data-quote="Fotografía de Menú">Cotizar este servicio</a>
+            <a class="btn btn-ghost" href="portafolio.html?cat=fotos&amp;grupo=menu">Ver fotos de menú</a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="srv reveal">
+        <div class="service">
+          <span class="service-num mono">03</span>
+          <h3 class="service-name"><button type="button" class="srv-btn" aria-expanded="false" aria-controls="srv-03">Diseño Gráfico</button></h3>
+          <p class="service-desc">Identidad visual, piezas para redes, artes para eventos y materiales de marca que comunican.</p>
+          <span class="srv-plus" aria-hidden="true"></span>
+        </div>
+        <div class="srv-panel" id="srv-03"><div class="srv-inner"><div class="srv-body">
+          <div class="srv-actions">
+            <a class="btn btn-primary" href="#contacto" data-quote="Diseño Gráfico">Cotizar este servicio</a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="srv reveal">
+        <div class="service">
+          <span class="service-num mono">04</span>
+          <h3 class="service-name"><button type="button" class="srv-btn" aria-expanded="false" aria-controls="srv-04">Community Manager</button></h3>
+          <p class="service-desc">Plan completo: gestión de redes, estrategia de contenido, producción audiovisual y fotografía mensual.</p>
+          <span class="srv-plus" aria-hidden="true"></span>
+        </div>
+        <div class="srv-panel" id="srv-04"><div class="srv-inner"><div class="srv-body">
+          <div class="srv-actions">
+            <a class="btn btn-primary" href="#contacto" data-quote="Community Manager">Cotizar este servicio</a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="srv reveal">
+        <div class="service">
+          <span class="service-num mono">05</span>
+          <h3 class="service-name"><button type="button" class="srv-btn" aria-expanded="false" aria-controls="srv-05">Producción de Eventos</button></h3>
+          <p class="service-desc">Alquiler de sonido profesional y decoración con globos para eventos de cualquier escala.</p>
+          <span class="srv-plus" aria-hidden="true"></span>
+        </div>
+        <div class="srv-panel" id="srv-05"><div class="srv-inner"><div class="srv-body">
+          <div class="srv-actions">
+            <a class="btn btn-primary" href="#contacto" data-quote="Producción de Eventos">Cotizar este servicio</a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="srv reveal" data-peek="https://img.youtube.com/vi/Ll_bFNKs4yc/maxresdefault.jpg">
+        <div class="service">
+          <span class="service-num mono">06</span>
+          <h3 class="service-name"><button type="button" class="srv-btn" aria-expanded="false" aria-controls="srv-06">Vuelos de Drone</button></h3>
+          <p class="service-desc">Tomas aéreas cinematográficas para proyectos, propiedades, eventos y recorridos visuales.</p>
+          <span class="srv-plus" aria-hidden="true"></span>
+        </div>
+        <div class="srv-panel" id="srv-06"><div class="srv-inner"><div class="srv-body">
+          <div class="srv-pics"><img data-src="https://img.youtube.com/vi/Ll_bFNKs4yc/maxresdefault.jpg" alt="Toma aérea de una propiedad rodeada de vegetación" width="420" height="280" decoding="async" /></div>
+          <div class="srv-actions">
+            <a class="btn btn-primary" href="#contacto" data-quote="Vuelos de Drone">Cotizar este servicio</a>
+            <a class="btn btn-ghost" href="portafolio.html?cat=videos">Ver video de drone</a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="srv reveal" data-peek="https://img.youtube.com/vi/wkrq4AIO7UY/maxresdefault.jpg">
+        <div class="service">
+          <span class="service-num mono">07</span>
+          <h3 class="service-name"><button type="button" class="srv-btn" aria-expanded="false" aria-controls="srv-07">Real Estate &amp; Airbnb</button></h3>
+          <p class="service-desc">Videos de recorrido para propiedades en venta, alquiler o Airbnb. Presentación visual de alto nivel.</p>
+          <span class="srv-plus" aria-hidden="true"></span>
+        </div>
+        <div class="srv-panel" id="srv-07"><div class="srv-inner"><div class="srv-body">
+          <div class="srv-pics"><img data-src="https://img.youtube.com/vi/wkrq4AIO7UY/maxresdefault.jpg" alt="Video para una constructora" width="420" height="280" decoding="async" /></div>
+          <div class="srv-actions">
+            <a class="btn btn-primary" href="#contacto" data-quote="Real Estate &amp; Airbnb">Cotizar este servicio</a>
+            <a class="btn btn-ghost" href="portafolio.html?cat=videos">Ver videos</a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="srv reveal" data-peek="https://img.youtube.com/vi/lhdYcw5_dCs/maxresdefault.jpg">
+        <div class="service">
+          <span class="service-num mono">08</span>
+          <h3 class="service-name"><button type="button" class="srv-btn" aria-expanded="false" aria-controls="srv-08">Videos de Bodas</button></h3>
+          <p class="service-desc">Documentamos el día más especial con una narrativa cinematográfica y emotiva que dura para siempre.</p>
+          <span class="srv-plus" aria-hidden="true"></span>
+        </div>
+        <div class="srv-panel" id="srv-08"><div class="srv-inner"><div class="srv-body">
+          <div class="srv-pics"><img data-src="https://img.youtube.com/vi/lhdYcw5_dCs/maxresdefault.jpg" alt="Pareja de novios caminando entre invitados" width="420" height="280" decoding="async" /><img data-src="https://img.youtube.com/vi/wQyWWvwcIsQ/maxresdefault.jpg" alt="Escena de una boda" width="420" height="280" decoding="async" /></div>
+          <div class="srv-actions">
+            <a class="btn btn-primary" href="#contacto" data-quote="Videos de Bodas">Cotizar este servicio</a>
+            <a class="btn btn-ghost" href="portafolio.html?cat=bodas">Ver bodas</a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="srv reveal" data-peek="assets/portfolio-web/onemenu.jpg">
+        <div class="service">
+          <span class="service-num mono">09</span>
+          <h3 class="service-name"><button type="button" class="srv-btn" aria-expanded="false" aria-controls="srv-09">OneMenu — Menú Digital &amp; NFC</button><span class="tag">Producto Propio</span></h3>
+          <p class="service-desc">OneMenu, nuestro producto propio de menús digitales: colocación de token NFC y elaboración de menús para restaurantes. Moderno, rápido y sin papel.</p>
+          <span class="srv-plus" aria-hidden="true"></span>
+        </div>
+        <div class="srv-panel" id="srv-09"><div class="srv-inner"><div class="srv-body">
+          <div class="srv-pics"><img data-src="assets/portfolio-web/onemenu.jpg" alt="Página de OneMenu" width="420" height="280" decoding="async" /><img data-src="assets/portfolio-web/amelia.jpg" alt="Menú digital de ejemplo Amelia" width="420" height="280" decoding="async" /></div>
+          <div class="srv-actions">
+            <a class="btn btn-primary" href="#contacto" data-quote="OneMenu (Menú Digital &amp; NFC)">Cotizar este servicio</a>
+            <a class="btn btn-ghost" href="https://onemenurd.com" target="_blank" rel="noopener">Visitar OneMenu</a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="srv reveal" data-peek="https://img.youtube.com/vi/x3V8KBzqNbs/maxresdefault.jpg">
+        <div class="service">
+          <span class="service-num mono">10</span>
+          <h3 class="service-name"><button type="button" class="srv-btn" aria-expanded="false" aria-controls="srv-10">Producción Audiovisual</button></h3>
+          <p class="service-desc">Documentales, cortometrajes y videos corporativos con una visión narrativa auténtica y cinematográfica.</p>
+          <span class="srv-plus" aria-hidden="true"></span>
+        </div>
+        <div class="srv-panel" id="srv-10"><div class="srv-inner"><div class="srv-body">
+          <div class="srv-pics"><img data-src="https://img.youtube.com/vi/x3V8KBzqNbs/maxresdefault.jpg" alt="Documental" width="420" height="280" decoding="async" /><img data-src="https://img.youtube.com/vi/KQ8bDLIyevs/maxresdefault.jpg" alt="Video de evento" width="420" height="280" decoding="async" /></div>
+          <div class="srv-actions">
+            <a class="btn btn-primary" href="#contacto" data-quote="Producción Audiovisual">Cotizar este servicio</a>
+            <a class="btn btn-ghost" href="portafolio.html?cat=videos">Ver videos</a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="srv reveal" data-peek="assets/portfolio-web/maracuya.jpg">
+        <div class="service">
+          <span class="service-num mono">11</span>
+          <h3 class="service-name"><button type="button" class="srv-btn" aria-expanded="false" aria-controls="srv-11">Diseñamos Páginas Web</button></h3>
+          <p class="service-desc">Sitios web profesionales, modernos y optimizados para tu marca. Presencia digital que impacta desde el primer clic.</p>
+          <span class="srv-plus" aria-hidden="true"></span>
+        </div>
+        <div class="srv-panel" id="srv-11"><div class="srv-inner"><div class="srv-body">
+          <div class="srv-pics"><img data-src="assets/portfolio-web/maracuya.jpg" alt="Página de Maracuyá Gastro Bar" width="420" height="280" decoding="async" /><img data-src="assets/portfolio-web/onemenu.jpg" alt="Página de OneMenu" width="420" height="280" decoding="async" /></div>
+          <div class="srv-actions">
+            <a class="btn btn-primary" href="#contacto" data-quote="Diseño de Páginas Web">Cotizar este servicio</a>
+            <a class="btn btn-ghost" href="portafolio.html?cat=web">Ver páginas web</a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="srv reveal">
+        <div class="service">
+          <span class="service-num mono">12</span>
+          <h3 class="service-name"><button type="button" class="srv-btn" aria-expanded="false" aria-controls="srv-12">Sistemas con IA</button></h3>
+          <p class="service-desc">Automatización, chatbots y sistemas inteligentes con inteligencia artificial para optimizar la atención y operación de tu negocio.</p>
+          <span class="srv-plus" aria-hidden="true"></span>
+        </div>
+        <div class="srv-panel" id="srv-12"><div class="srv-inner"><div class="srv-body">
+          <div class="srv-actions">
+            <a class="btn btn-primary" href="#contacto" data-quote="Sistemas con IA">Cotizar este servicio</a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="srv reveal">
+        <div class="service">
+          <span class="service-num mono">13</span>
+          <h3 class="service-name"><button type="button" class="srv-btn" aria-expanded="false" aria-controls="srv-13">Videos con IA</button></h3>
+          <p class="service-desc">Producción de videos generados con inteligencia artificial: anuncios, contenido de marca y piezas visuales imposibles de filmar, creadas en tiempo récord.</p>
+          <span class="srv-plus" aria-hidden="true"></span>
+        </div>
+        <div class="srv-panel" id="srv-13"><div class="srv-inner"><div class="srv-body">
+          <div class="srv-actions">
+            <a class="btn btn-primary" href="#contacto" data-quote="Videos con IA">Cotizar este servicio</a>
+          </div>
+        </div></div></div>
+      </li>
     </ul>
   </div>
 </section>
@@ -973,6 +1176,29 @@
         </span>
       </a>
     </div>
+
+    <div class="strip-head reveal">
+      <h3 class="strip-title">424 fotos <em class="accent">y contando</em></h3>
+      <div class="strip-nav">
+        <button type="button" class="round" id="strip-prev" aria-label="Fotos anteriores"><svg><use href="#i-back"/></svg></button>
+        <button type="button" class="round" id="strip-next" aria-label="Fotos siguientes"><svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <ul class="strip" id="strip" tabindex="0" aria-label="Muestra de fotografías">
+        <li><a href="portafolio.html?cat=fotos&amp;grupo=menu" draggable="false"><img src="https://oneaction-fotos.b-cdn.net/portafolio/menu/700/dsc00250-editar-1.webp" alt="Pulpo a la parrilla sobre plato azul" width="1800" height="1200" loading="lazy" decoding="async" draggable="false" /></a></li>
+        <li><a href="portafolio.html?cat=fotos&amp;grupo=eventos" draggable="false"><img src="https://oneaction-fotos.b-cdn.net/portafolio/eventos/700/dsc02588-7.webp" alt="Cantante en el escenario con el público" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" /></a></li>
+        <li><a href="portafolio.html?cat=fotos&amp;grupo=menu" draggable="false"><img src="https://oneaction-fotos.b-cdn.net/portafolio/menu/700/dsc06067-160.webp" alt="Cóctel de colores en la barra" width="1350" height="1800" loading="lazy" decoding="async" draggable="false" /></a></li>
+        <li><a href="portafolio.html?cat=fotos&amp;grupo=deportes" draggable="false"><img src="https://oneaction-fotos.b-cdn.net/portafolio/deportes/700/dsc00939-3.webp" alt="Atleta levantando una barra" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" /></a></li>
+        <li><a href="portafolio.html?cat=fotos&amp;grupo=eventos" draggable="false"><img src="https://oneaction-fotos.b-cdn.net/portafolio/eventos/700/dsc05564-124.webp" alt="Modelo con blusa blanca" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" /></a></li>
+        <li><a href="portafolio.html?cat=fotos&amp;grupo=menu" draggable="false"><img src="https://oneaction-fotos.b-cdn.net/portafolio/menu/700/dsc00726-486.webp" alt="Carne con huevo frito y salsa" width="1800" height="1200" loading="lazy" decoding="async" draggable="false" /></a></li>
+        <li><a href="portafolio.html?cat=fotos&amp;grupo=eventos" draggable="false"><img src="https://oneaction-fotos.b-cdn.net/portafolio/eventos/700/dsc03276-31.webp" alt="Saxofonista tocando en vivo" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" /></a></li>
+        <li><a href="portafolio.html?cat=fotos&amp;grupo=menu" draggable="false"><img src="https://oneaction-fotos.b-cdn.net/portafolio/menu/700/dsc05687-42.webp" alt="Ribeye servido con vegetales" width="1800" height="1158" loading="lazy" decoding="async" draggable="false" /></a></li>
+        <li><a href="portafolio.html?cat=fotos&amp;grupo=eventos" draggable="false"><img src="https://oneaction-fotos.b-cdn.net/portafolio/eventos/700/dsc03635-4.webp" alt="Auto deportivo rojo con las puertas abiertas" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" /></a></li>
+        <li><a href="portafolio.html?cat=fotos&amp;grupo=deportes" draggable="false"><img src="https://oneaction-fotos.b-cdn.net/portafolio/deportes/700/dsc07395-1457.webp" alt="Atleta sonriendo con pesa rusa" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" /></a></li>
+        <li><a href="portafolio.html?cat=fotos&amp;grupo=menu" draggable="false"><img src="https://oneaction-fotos.b-cdn.net/portafolio/menu/700/dsc00328-1.webp" alt="Estofado servido en plato hondo" width="1800" height="1298" loading="lazy" decoding="async" draggable="false" /></a></li>
+        <li><a href="portafolio.html?cat=fotos&amp;grupo=eventos" draggable="false"><img src="https://oneaction-fotos.b-cdn.net/portafolio/eventos/700/dsc09469-20.webp" alt="Pareja bailando en una terraza" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" /></a></li>
+    </ul>
+    <div class="strip-track" aria-hidden="true"><i id="strip-bar"></i></div>
 
     <div class="reel-foot">
       <a href="portafolio.html" class="btn btn-primary btn-lg">Ver portafolio completo <svg class="arrow"><use href="#i-arrow"/></svg></a>
@@ -1090,12 +1316,12 @@
         <p>Te responderemos en menos de 24 horas.</p>
         <div class="field">
           <label for="q-name" >Nombre</label>
-          <input id="q-name" name="name" type="text" autocomplete="name" placeholder="Tu nombre completo" required />
+          <input id="q-name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Tu nombre completo" required />
           <p class="field-error" id="q-name-err">Escribe tu nombre para poder dirigirnos a ti.</p>
         </div>
         <div class="field">
           <label for="q-phone">WhatsApp / Teléfono</label>
-          <input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 (809) 000-0000" />
+          <input id="q-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" placeholder="+1 (809) 000-0000" />
         </div>
         <div class="field">
           <label for="q-service">Servicio de interés</label>
@@ -1120,7 +1346,11 @@
         </div>
         <div class="field">
           <label for="q-msg">Mensaje <span class="opt">(opcional)</span></label>
-          <textarea id="q-msg" name="message" placeholder="Cuéntanos sobre tu proyecto..."></textarea>
+          <textarea id="q-msg" name="message" maxlength="600" placeholder="Cuéntanos sobre tu proyecto..."></textarea>
+        </div>
+        <div class="wa-preview" aria-hidden="true">
+          <span class="mono">Así nos llega tu mensaje</span>
+          <p id="wa-text"></p>
         </div>
         <button type="submit" class="btn btn-primary btn-lg"><svg><use href="#i-wa"/></svg> Enviar por WhatsApp <svg class="arrow"><use href="#i-arrow"/></svg></button>
       </form>
@@ -1130,117 +1360,23 @@
 
 </main>
 
+<div class="peek" id="peek" aria-hidden="true"><img alt="" /></div>
+
+<!-- Acceso rápido en el celular -->
+<div class="quickbar" id="quickbar">
+  <a class="btn btn-primary" href="https://wa.me/18296481698?text=Hola!%20Vi%20su%20p%C3%A1gina%20y%20me%20interesa%20cotizar%20un%20servicio." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> WhatsApp</a>
+  <a class="btn btn-ghost" href="#contacto">Cotizar</a>
+</div>
+
 <!-- FOOTER -->
 <footer>
   <div class="wrap foot">
     <img src="Logo_PNG.png" alt="One Action Media" width="41" height="34" loading="lazy" />
-    <p class="foot-copy">© 2025 <span>One Action Media</span>. República Dominicana. Todos los derechos reservados.</p>
+    <p class="foot-copy">© <span id="year">2026</span> <span>One Action Media</span>. República Dominicana. Todos los derechos reservados.</p>
   </div>
 </footer>
 
-<script>
-  document.documentElement.classList.add('js');
-
-  // ── Formulario → WhatsApp con validación en línea ──
-  const form = document.getElementById('quote-form');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const nameEl = form.elements.name;
-    const serviceEl = form.elements.service;
-    const name = nameEl.value.trim();
-    const phone = form.elements.phone.value.trim();
-    const service = serviceEl.value;
-    const msg = form.elements.message.value.trim();
-
-    let firstInvalid = null;
-    [[nameEl, name], [serviceEl, service]].forEach(([el, val]) => {
-      const field = el.closest('.field');
-      if (!val) {
-        field.setAttribute('data-invalid', '');
-        el.setAttribute('aria-invalid', 'true');
-        el.setAttribute('aria-describedby', el.id + '-err');
-        firstInvalid = firstInvalid || el;
-      } else {
-        field.removeAttribute('data-invalid');
-        el.removeAttribute('aria-invalid');
-        el.removeAttribute('aria-describedby');
-      }
-    });
-    if (firstInvalid) { firstInvalid.focus(); return; }
-
-    const text = `Hola! Mi nombre es ${name}. Estoy interesado/a en: *${service}*.${phone ? ' Mi número es: ' + phone + '.' : ''}${msg ? ' Mensaje: ' + msg : ''}`;
-    window.open('https://wa.me/18296481698?text=' + encodeURIComponent(text), '_blank');
-  });
-  form.querySelectorAll('input, select').forEach(el => {
-    el.addEventListener('input', () => {
-      if (el.value.trim()) { el.closest('.field').removeAttribute('data-invalid'); el.removeAttribute('aria-invalid'); }
-    });
-  });
-
-  // ── Menú móvil ──
-  const toggle = document.getElementById('menu-toggle');
-  const menu = document.getElementById('mobile-menu');
-  const setMenu = (open) => {
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    menu.classList.toggle('open', open);
-    menu.setAttribute('aria-hidden', String(!open));
-    document.body.style.overflow = open ? 'hidden' : '';
-  };
-  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
-
-  // ── Revelado por scroll ──
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // ── Nav sólida al hacer scroll + video de fondo controlado por el scroll ──
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const nav = document.getElementById('nav');
-  const overlay = document.getElementById('page-bg-overlay');
-  const timecode = document.getElementById('timecode');
-  const pageBgVideo = document.getElementById('page-bg-video');
-  const FPS = 24;
-  const pad = (n) => String(n).padStart(2, '0');
-
-  const update = () => {
-    const y = window.scrollY;
-    const vh = window.innerHeight;
-    nav.classList.toggle('is-solid', y > 40);
-    // El hero deja ver el video; el resto se oscurece para leer cómodo
-    const heroFade = Math.min(Math.max(y / (vh * 0.8), 0), 1);
-    overlay.style.setProperty('--overlay', (0.35 + heroFade * 0.43).toFixed(3));
-
-    if (pageBgVideo && pageBgVideo.duration && !prefersReducedMotion) {
-      const total = document.documentElement.scrollHeight - vh;
-      const progress = total > 0 ? Math.min(Math.max(y / total, 0), 1) : 0;
-      const t = progress * pageBgVideo.duration;
-      pageBgVideo.currentTime = t;
-      const frames = Math.floor(t * FPS);
-      timecode.textContent = `TC 00:${pad(Math.floor(t / 60))}:${pad(Math.floor(t) % 60)}:${pad(frames % FPS)}`;
-    }
-  };
-
-  let ticking = false;
-  const onScroll = () => {
-    if (!ticking) { requestAnimationFrame(() => { update(); ticking = false; }); ticking = true; }
-  };
-
-  if (pageBgVideo) {
-    const onReady = () => {
-      if (prefersReducedMotion) pageBgVideo.currentTime = pageBgVideo.duration * 0.3;
-      update();
-    };
-    if (pageBgVideo.readyState >= 1) onReady();
-    else pageBgVideo.addEventListener('loadedmetadata', onReady, { once: true });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  update();
-</script>
+<script src="js/inicio.js"></script>
 
 </body>
 </html>
