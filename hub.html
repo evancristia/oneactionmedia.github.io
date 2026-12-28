@@ -204,7 +204,10 @@ document.head.appendChild(link);
     <div class="logo-dot"></div>
     <div class="logo-txt">ONE ACTION<span>MEDIA  HUB</span></div>
   </div>
-  <div class="hdr-date" id="hdrDate"></div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="hdr-date" id="hdrDate"></div>
+    <button class="btn btng" style="min-height:36px;" onclick="openCopia()">COPIA</button>
+  </div>
 </div>
 
 <div class="tabs">
@@ -442,6 +445,19 @@ document.head.appendChild(link);
 </div>
 
 <!-- MODAL PROYECTO -->
+<div class="moverlay" id="mcopia">
+  <div class="modal">
+    <div class="mhdl"></div>
+    <div class="mtit">Copia de seguridad</div>
+    <p style="font-size:12px;line-height:1.6;color:var(--t2);margin-bottom:12px;">Tus datos viven solo en este navegador. Guarda una copia y podrás recuperarlos si cambias de teléfono o borras los datos del navegador.</p>
+    <p id="copia-info" style="font-size:12px;line-height:1.6;color:#fff;margin-bottom:16px;"></p>
+    <button class="btn btnp" style="width:100%;justify-content:center;min-height:44px;margin-bottom:10px;" onclick="guardarCopia()">Guardar copia</button>
+    <button class="btn btng" style="width:100%;justify-content:center;min-height:44px;margin-bottom:10px;" onclick="qs('copia-file').click()">Recuperar desde una copia</button>
+    <button class="btn btng" style="width:100%;justify-content:center;min-height:44px;" onclick="cm('mcopia')">Cerrar</button>
+    <input type="file" id="copia-file" accept=".json,application/json" style="display:none" onchange="recuperarCopia(this)">
+    <p id="copia-msg" role="status" style="font-size:12px;line-height:1.6;color:var(--pk);margin-top:12px;"></p>
+  </div>
+</div>
 <div class="moverlay" id="mp">
   <div class="modal">
     <div class="mhdl"></div>
@@ -1228,6 +1244,51 @@ function downloadDoc(){
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+}
+
+// ══════════════════════════════
+// COPIA DE SEGURIDAD
+// ══════════════════════════════
+const COPIA_LISTAS={tareas:'tareas',proyectos:'proyectos',suscripciones:'suscripciones',gastos:'movimientos',eventos:'eventos',cotizaciones:'cotizaciones',facturas:'facturas'};
+const COPIA_FECHA='oam_copia_fecha', COPIA_ANTES='oam_v5_antes';
+const resumen=d=>Object.keys(COPIA_LISTAS).filter(k=>d[k].length).map(k=>d[k].length+' '+COPIA_LISTAS[k]).join(', ')||'sin datos';
+function openCopia(){
+  const f=localStorage.getItem(COPIA_FECHA);
+  qs('copia-info').textContent='Aquí tienes: '+resumen(D)+'. '+(f?'Última copia: '+fmtd(f)+'.':'Todavía no has guardado ninguna copia.');
+  qs('copia-msg').textContent='';
+  om('mcopia');
+}
+async function guardarCopia(){
+  // La clave de Google Calendar no se incluye en el archivo
+  const datos={};Object.keys(COPIA_LISTAS).forEach(k=>datos[k]=D[k]);
+  const nombre='copia-hub-'+today()+'.json';
+  const file=new File([JSON.stringify({app:'oam-hub',version:1,fecha:new Date().toISOString(),datos},null,1)],nombre,{type:'application/json'});
+  const tactil=matchMedia('(pointer: coarse)').matches;
+  if(tactil&&navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file]});}
+    catch(e){if(e.name==='AbortError'){qs('copia-msg').textContent='No se guardó la copia.';return;}descargarCopia(file);}
+  }else descargarCopia(file);
+  localStorage.setItem(COPIA_FECHA,today());
+  qs('copia-msg').textContent='Copia creada: '+nombre+'. Comprueba que el archivo quedó guardado.';
+}
+function descargarCopia(file){
+  const u=URL.createObjectURL(file),a=document.createElement('a');
+  a.href=u;a.download=file.name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},1000);
+}
+async function recuperarCopia(input){
+  const file=input.files[0];input.value='';if(!file)return;
+  const msg=qs('copia-msg');let c;
+  try{c=JSON.parse(await file.text());}catch(e){}
+  const ok=c&&c.app==='oam-hub'&&c.datos&&Object.keys(COPIA_LISTAS).every(k=>Array.isArray(c.datos[k])&&c.datos[k].every(x=>x&&typeof x==='object'));
+  if(!ok){msg.textContent='Ese archivo no es una copia del panel. Tus datos no cambiaron.';return;}
+  if(!confirm('La copia trae: '+resumen(c.datos)+'.\n\nVa a reemplazar lo que tienes ahora: '+resumen(D)+'.\n\n¿Continuar?'))return;
+  try{
+    localStorage.setItem(COPIA_ANTES,JSON.stringify(D));
+    const nuevo=Object.assign({},D);Object.keys(COPIA_LISTAS).forEach(k=>nuevo[k]=c.datos[k]);
+    localStorage.setItem(KEY,JSON.stringify(nuevo));
+  }catch(e){msg.textContent='No hay espacio para recuperar la copia. Tus datos no cambiaron.';return;}
+  location.reload();
 }
 
 // ══════════════════════════════
